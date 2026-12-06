@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "LineItem": {
+      "description": "One row of the invoice table.",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "hsn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hsn"
+        },
+        "quantity": {
+          "title": "Quantity",
+          "type": "number"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "rate": {
+          "title": "Rate",
+          "type": "number"
+        },
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        }
+      },
+      "required": [
+        "description",
+        "quantity",
+        "rate",
+        "amount"
+      ],
+      "title": "LineItem",
+      "type": "object"
+    },
+    "Party": {
+      "description": "A seller or buyer.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "gstin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gstin"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Party",
+      "type": "object"
+    }
+  },
+  "description": "The full structured invoice. This is what the model must output.",
+  "properties": {
+    "invoice_number": {
+      "title": "Invoice Number",
+      "type": "string"
+    },
+    "invoice_date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Invoice Date",
+      "type": "string"
+    },
+    "seller": {
+      "$ref": "#/$defs/Party"
+    },
+    "buyer": {
+      "$ref": "#/$defs/Party"
+    },
+    "line_items": {
+      "items": {
+        "$ref": "#/$defs/LineItem"
+      },
+      "minItems": 1,
+      "title": "Line Items",
+      "type": "array"
+    },
+    "subtotal": {
+      "title": "Subtotal",
+      "type": "number"
+    },
+    "cgst": {
+      "default": 0.0,
+      "title": "Cgst",
+      "type": "number"
+    },
+    "sgst": {
+      "default": 0.0,
+      "title": "Sgst",
+      "type": "number"
+    },
+    "igst": {
+      "default": 0.0,
+      "title": "Igst",
+      "type": "number"
+    },
+    "total": {
+      "title": "Total",
+      "type": "number"
+    }
+  },
+  "required": [
+    "invoice_number",
+    "invoice_date",
+    "seller",
+    "buyer",
+    "line_items",
+    "subtotal",
+    "total"
+  ],
+  "title": "Invoice",
+  "type": "object"
+}
