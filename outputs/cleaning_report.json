@@ -1,0 +1,10 @@
+{
+  "total_checked": 1870,
+  "kept": 1868,
+  "rejected": 2,
+  "rejection_rate_percent": 0.11,
+  "reasons": {
+    "text_missing_total": 1,
+    "text_missing_gstin": 1
+  }
+}
